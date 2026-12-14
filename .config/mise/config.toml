@@ -1,12 +1,17 @@
+# https://mise.jdx.dev/configuration/settings.html
 [settings]
 idiomatic_version_file_enable_tools = ["pnpm", "yarn", "npm", "node"]
+# 解析 latest 等版本时取消默认的 24 小时等待。
 minimum_release_age = "0d"
+
+# 明确使用 npm 安装 npm 后端工具，避免自动选择。
+[settings.npm]
+package_manager = "npm"
 
 [tools]
 java = "lts"
 ni = "latest"
 node = "lts"
-"npm:@music163/ncm-cli" = "latest"
 "npm:@nestjs/cli" = "latest"
 opencode = "latest"
 pi = "latest"

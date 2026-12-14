@@ -1,19 +1,27 @@
+# 显式覆盖 Git for Windows 安装器可能设置的换行转换。
+# https://git-scm.com/docs/git-config#Documentation/git-config.txt-coreautocrlf
 [core]
 	autocrlf = false
+# https://git-scm.com/docs/git-init
 [init]
 	defaultBranch = main
 [user]
 	name = Guany
 	email = hi@guany.me
-	signingkey = ~/.ssh/id_ed25519
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+# https://www.1password.dev/ssh/git-commit-signing
 [gpg]
 	format = ssh
 [commit]
 	gpgsign = true
 [tag]
 	gpgSign = true
+
+# 在每台机器上单独配置 1Password 的签名公钥、签名程序和 SSH 客户端。
+# https://git-scm.com/docs/git-config#_includes
+[include]
+	path = ~/.gitconfig.local

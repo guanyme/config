@@ -1,0 +1,11 @@
+# Windows 原生 Git 使用系统 OpenSSH 连接 1Password。
+# https://www.1password.dev/ssh/get-started
+[core]
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+
+# 从 1Password 的签名配置中复制本机的两项值，替换下面的注释。
+# https://www.1password.dev/ssh/git-commit-signing
+# [user]
+#	signingkey = <SSH 公钥>
+# [gpg "ssh"]
+#	program = <Windows 上的 op-ssh-sign 程序路径>

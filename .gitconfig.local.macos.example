@@ -1,0 +1,7 @@
+# 从 1Password 复制 SSH 公钥，替换占位符并取消下面两行的注释。
+# https://www.1password.dev/ssh/git-commit-signing
+# [user]
+#	signingkey = <SSH 公钥>
+
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign

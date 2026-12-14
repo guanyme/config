@@ -1,11 +1,9 @@
+# https://github.com/ohmyzsh/ohmyzsh/blob/master/templates/zshrc.zsh-template
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
-# PATH 去重：只保留每个路径第一次出现的位置
-typeset -U path PATH
-
 # Path to your Oh My Zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+# export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -82,11 +80,9 @@ plugins=(
   zsh-syntax-highlighting
 )
 
-# >>> grok installer >>>
-fpath=(~/.grok/completions/zsh $fpath)
-# <<< grok installer <<<
-
-source $ZSH/oh-my-zsh.sh
+if [[ -r "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
+  source "$HOME/.oh-my-zsh/oh-my-zsh.sh"
+fi
 
 # User configuration
 
@@ -117,8 +113,12 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-eval "$(starship init zsh)"
+# https://starship.rs/guide/
+if [[ $TERM != dumb && -t 1 ]] && (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
 
+# 只取常用别名。https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/git/git.plugin.zsh
 alias g="git"
 alias gaa="git add --all"
 alias gcmsg="git commit --message"
@@ -127,40 +127,32 @@ alias gl="git pull"
 alias gcl="git clone --recurse-submodules"
 alias grt='cd "$(git rev-parse --show-toplevel)"'
 
-export EDITOR='cursor'
-
 i() {
-  cd ~/i/$1
+  cd -- "$HOME/i/$1"
 }
 
-export PATH="$HOME/.local/bin:$PATH"
-
 codex() {
-  local base_args="--dangerously-bypass-approvals-and-sandbox"
-
-  command codex ${=base_args} "$@"
+  command codex --dangerously-bypass-approvals-and-sandbox "$@"
 }
 
 claude() {
-  local base_args="--allow-dangerously-skip-permissions --permission-mode plan"
-
-  command claude ${=base_args} "$@"
+  command claude --allow-dangerously-skip-permissions --permission-mode plan "$@"
 }
 
-export MAVEN_HOME="/usr/local/maven"
-export PATH="$MAVEN_HOME/bin:$PATH"
+agy() {
+  command agy --dangerously-skip-permissions "$@"
+}
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-# Vite+ bin (https://viteplus.dev)
-. "$HOME/.config/vite-plus/env"
-
-eval "$(mise activate zsh)"
+# vp env off 让系统工具优先。https://viteplus.dev/guide/env#environment-modes
+# Load Vite+ after compinit for completions, before mise activation.
+[[ -r "$HOME/.config/vite-plus/env" ]] && source "$HOME/.config/vite-plus/env"
+# https://mise.jdx.dev/getting-started.html
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
 
 alias nio="ni --prefer-offline"
 alias s="nr start"

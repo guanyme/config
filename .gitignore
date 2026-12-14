@@ -2,3 +2,5 @@ node_modules
 
 /.ssh/*
 !/.ssh/config.example
+
+/.gitconfig.local

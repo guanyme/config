@@ -1,8 +1,7 @@
-# The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/guany/.docker/bin"
-# End of Docker Desktop section.
-
-. "$HOME/.cargo/env"
-
-# Vite+ bin (https://viteplus.dev)
-. "$HOME/.config/vite-plus/env"
+[ -r "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+[ -r "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
+case ":$PATH:" in
+  *":$HOME/.docker/bin:"*) ;;
+  *) PATH="$PATH:$HOME/.docker/bin" ;;
+esac
+[ -r "$HOME/.bashrc" ] && . "$HOME/.bashrc"
